@@ -31,7 +31,7 @@ class ApiService {
       headers: {...defaultHeaders, ...?headers},
     ).timeout(timeout);
 
-    return _handleResponse(response);
+    return handleResponse(response);
   }
 
   // ---------- POST ----------
@@ -45,8 +45,7 @@ class ApiService {
       headers: {...defaultHeaders, ...?headers},
       body: jsonEncode(body),
     ).timeout(timeout);
-
-    return _handleResponse(response);
+    return handleResponse(response);
   }
 
   // ---------- PUT / UPDATE ----------
@@ -61,7 +60,7 @@ class ApiService {
       body: jsonEncode(body),
     ).timeout(timeout);
 
-    return _handleResponse(response);
+    return handleResponse(response);
   }
 
   // ---------- DELETE ----------
@@ -74,11 +73,11 @@ class ApiService {
       headers: {...defaultHeaders, ...?headers},
     ).timeout(timeout);
 
-    return _handleResponse(response);
+    return handleResponse(response);
   }
 
   // ---------- Response handler ----------
-  dynamic _handleResponse(http.Response response) {
+  dynamic handleResponse(http.Response response) {
     final statusCode = response.statusCode;
 
     if (statusCode >= 200 && statusCode < 300) {

@@ -2,6 +2,8 @@ import 'package:innov/core/constants/color.dart';
 import 'package:innov/core/constants/constant_app.dart';
 import 'package:innov/provider/auth.provider.dart';
 import 'package:flutter/material.dart';
+import 'package:innov/provider/cart.provider.dart';
+import 'package:innov/provider/menu.provider.dart';
 import 'package:innov/router.dart';
 import 'package:provider/provider.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -13,6 +15,9 @@ Future<void>  main() async {
       MultiProvider(
         providers: [
           ChangeNotifierProvider(create: (_) => AuthProvider()),
+          ChangeNotifierProvider(create: (_) => CartProvider()),
+          ChangeNotifierProvider(create: (_) => MenuProvider()), // Add this
+
         ],
         child: const ProjectDashboardApp(),
       ),

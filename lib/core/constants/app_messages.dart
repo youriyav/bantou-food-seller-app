@@ -3,7 +3,7 @@ class AppMessages {
       'Unable to connect. Please check your internet connection.';
 
   static const String serverError =
-      'Something went wrong. Please try again later.';
+      "Une erreur s'est produite. Veuillez réessayer plus tard.";
 
   static const String invalidCredentials =
       'Email or password is incorrect';

@@ -100,7 +100,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), color: primary),
                 child: Padding(
                   padding: const EdgeInsets.all(10),
-                  child: Image.asset("assets/images/gym-logo.jpg", width: 100, height: 100),
+                  child: Image.asset("assets/images/logo-bantou-food-clean.png", width: 250, height: 250),
                   //Image.asset("assets/images/logo.png")
                   //SvgPicture.asset("assets/images/logo.svg", width: 100, height: 100),
                 ),

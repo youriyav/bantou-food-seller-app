@@ -5,14 +5,15 @@ import 'package:provider/provider.dart';
 
 class LoginController {
 
-  Future<bool> login(String login,String password,BuildContext context)
+  Future<void> login(String login,String password,BuildContext context)
   async {
     final auth = context.read<AuthProvider>();
     try {
       await auth.login(login, password);
-      return auth.isAuthenticated;
+      //return auth.isAuthenticated;
     }catch (e) {
-      return false;
+      //print(e);
+      //return false;
     }
   }
 }

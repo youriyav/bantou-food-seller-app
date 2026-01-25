@@ -68,153 +68,155 @@ class DashboardView extends StatelessWidget {
   }
 
   Widget? getBody(UserModel? currentUser) {
-    print("role : "+currentUser!.role);
-    print(currentUser.toJson());
-    return
-      currentUser.isAdmin? Padding(
-      padding: const EdgeInsets.all(8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Stats
-          Row(
-            children: const [
-              Expanded(
-                child: StatCard(
-                  title: "Gymnases",
-                  value: "1",
-                  icon: Icons.add_task_rounded,
-                  color: Colors.blue,
-                  assetSvgIcon: 'assets/icons/gym.svg',
-                ),
-              ),
-              SizedBox(width: 12),
-              Expanded(
-                child: StatCard(
-                  title: "Revenue",
-                  value: "640 000 Fcfa",
-                  icon: Icons.apartment,
-                  color: Colors.cyan,
-                  assetSvgIcon: 'assets/icons/revenue.svg',
-                ),
-              ),
-            ],
-          ),
-          h(8),
-          Row(
-            children: const [
-              Expanded(
-                child: StatCard(
-                  title: "Membres",
-                  value: "22",
-                  icon: Icons.warning,
-                  color: Colors.orange,
-                  assetSvgIcon: 'assets/icons/membres.svg',
-                ),
-              ),
-              SizedBox(width: 12),
-              Expanded(
-                child: StatCard(
-                  title: "Coachs",
-                  value: "4",
-                  icon: Icons.task_alt_outlined,
-                  color: Colors.red,
-                  assetSvgIcon: 'assets/icons/coach.svg',
-                ),
-              ),
-
-
-            ],
-          ),
-          h(8),
-          Row(
-            children: const [
-              Expanded(
-                child: StatCard(
-                  title: "Managers",
-                  value: "2",
-                  icon: Icons.apartment_sharp,
-                  color: Colors.green,
-                  assetSvgIcon: 'assets/icons/staff.svg',
-
-                ),
-              ),
-              SizedBox(width: 12),
-              Expanded(
-                child: StatCard(
-                  title: "Plans",
-                  value: "3",
-                  icon: Icons.supervised_user_circle_outlined,
-                  color: Colors.green,
-                  assetSvgIcon: 'assets/icons/subscription_plan.svg',
-                ),
-              ),
-
-            ],
-          ),
-
-          h(10),
-          Row(
+    //print("role : "+currentUser!.role);
+    //print(currentUser.toJson());
+    if(currentUser?.isAdmin !=null )
+      {
+        Padding(
+          padding: const EdgeInsets.all(8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                "Activités récentes",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              Expanded(child: InkWell(
-                child: Text.rich(TextSpan(
-                    text: 'Voir plus ->',
-                    style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        wordSpacing: 2,
-                        color: Colors.blue)
-                ), textAlign: TextAlign.end,),
-              ))
-            ],
-          ),
-
-          const SizedBox(height: 12),
-          Expanded(
-              child: ListView(
-                padding: const EdgeInsets.all(20),
-                children: [
-                  TimelineItem(
-                    title: "Nouvelle adhésion",
-                    date: "28-12-2018 12:34 PM",
-                    color: Colors.blue,
-                    icon: Icons.currency_rupee,
+              // Stats
+              Row(
+                children: const [
+                  Expanded(
+                    child: StatCard(
+                      title: "Gymnases",
+                      value: "1",
+                      icon: Icons.add_task_rounded,
+                      color: Colors.blue,
+                      assetSvgIcon: 'assets/icons/gym.svg',
+                    ),
                   ),
-                  TimelineItem(
-                    title: "Rechargement compte 25000 Fcfa",
-                    date: "26-11-2018 08:47 PM",
-                    color: Colors.green,
-                    icon: Icons.confirmation_number_outlined,
-                  ),
-                  TimelineItem(
-                    title: "Un membre a fait un paiement",
-                    date: "24-11-2018 11:13 PM",
-                    color: Colors.red,
-                    icon: Icons.confirmation_number_outlined,
-                  ),
-                  TimelineItem(
-                    title: "Astou Diop s'est connectée",
-                    date: "31-12-2017 09:22 AM",
-                    color: Colors.orange,
-                    icon: Icons.login,
-                    isLast: true, // No line after this
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: StatCard(
+                      title: "Revenue",
+                      value: "640 000 Fcfa",
+                      icon: Icons.apartment,
+                      color: Colors.cyan,
+                      assetSvgIcon: 'assets/icons/revenue.svg',
+                    ),
                   ),
                 ],
-              )
+              ),
+              h(8),
+              Row(
+                children: const [
+                  Expanded(
+                    child: StatCard(
+                      title: "Membres",
+                      value: "22",
+                      icon: Icons.warning,
+                      color: Colors.orange,
+                      assetSvgIcon: 'assets/icons/membres.svg',
+                    ),
+                  ),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: StatCard(
+                      title: "Coachs",
+                      value: "4",
+                      icon: Icons.task_alt_outlined,
+                      color: Colors.red,
+                      assetSvgIcon: 'assets/icons/coach.svg',
+                    ),
+                  ),
 
+
+                ],
+              ),
+              h(8),
+              Row(
+                children: const [
+                  Expanded(
+                    child: StatCard(
+                      title: "Managers",
+                      value: "2",
+                      icon: Icons.apartment_sharp,
+                      color: Colors.green,
+                      assetSvgIcon: 'assets/icons/staff.svg',
+
+                    ),
+                  ),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: StatCard(
+                      title: "Plans",
+                      value: "3",
+                      icon: Icons.supervised_user_circle_outlined,
+                      color: Colors.green,
+                      assetSvgIcon: 'assets/icons/subscription_plan.svg',
+                    ),
+                  ),
+
+                ],
+              ),
+
+              h(10),
+              Row(
+                children: [
+                  const Text(
+                    "Activités récentes",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  Expanded(child: InkWell(
+                    child: Text.rich(TextSpan(
+                        text: 'Voir plus ->',
+                        style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            wordSpacing: 2,
+                            color: Colors.blue)
+                    ), textAlign: TextAlign.end,),
+                  ))
+                ],
+              ),
+
+              const SizedBox(height: 12),
+              Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.all(20),
+                    children: [
+                      TimelineItem(
+                        title: "Nouvelle adhésion",
+                        date: "28-12-2018 12:34 PM",
+                        color: Colors.blue,
+                        icon: Icons.currency_rupee,
+                      ),
+                      TimelineItem(
+                        title: "Rechargement compte 25000 Fcfa",
+                        date: "26-11-2018 08:47 PM",
+                        color: Colors.green,
+                        icon: Icons.confirmation_number_outlined,
+                      ),
+                      TimelineItem(
+                        title: "Un membre a fait un paiement",
+                        date: "24-11-2018 11:13 PM",
+                        color: Colors.red,
+                        icon: Icons.confirmation_number_outlined,
+                      ),
+                      TimelineItem(
+                        title: "Astou Diop s'est connectée",
+                        date: "31-12-2017 09:22 AM",
+                        color: Colors.orange,
+                        icon: Icons.login,
+                        isLast: true, // No line after this
+                      ),
+                    ],
+                  )
+
+              ),
+            ],
           ),
-        ],
-      ),
-    )
-    :Padding(
+        );
+      }
+    return Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,7 +268,7 @@ class DashboardView extends StatelessWidget {
           ],
         ),
       );
-    ;
+
   }
 }
 
@@ -291,18 +293,17 @@ class AppDrawer extends StatelessWidget {
         children: [
           // 2. Custom User Header
           Center(
-
             child: UserAccountsDrawerHeader(
               decoration: const BoxDecoration(color: primary),
               currentAccountPicture: Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(100),
                 ),
                 padding: const EdgeInsets.all(8),
                 // Use the same logo logic from login.dart
                 child: Image.asset(
-                  "assets/images/gym-logo.jpg",
+                  "assets/images/logo-bantou-food-clean.png",
                   fit: BoxFit.contain,
                 ),
               ),

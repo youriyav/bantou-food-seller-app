@@ -1,0 +1,481 @@
+Application Vendeur Bantou-Food – Mode Vente Directe (POS)
+🎯 Objectif principal
+Permettre à un vendeur sur place de :
+🔐 Se connecter →
+🍽️ Voir le menu du restaurant →
+🛒 Ajouter des plats au panier selon le choix du client →
+💳 Valider la vente →
+🧾 Générer une commande/vente
+❌ Pas de gestion des commandes en ligne
+❌ Pas d’acceptation / refus
+❌ Pas de livreur
+________________________________________
+👤 Rôle & contexte
+•	Rôle : VENDOR
+•	Le vendeur est affecté à un seul restaurant
+•	Le restaurant est déjà créé
+•	Le vendeur vend physiquement (comptoir, stand, food court)
+________________________________________
+🧭 Parcours utilisateur (ultra simple)
+1️⃣ Connexion
+Écran : Login
+•	Téléphone + mot de passe
+•	JWT retourné
+•	Le token contient restaurantId
+➡️ API :
+POST /auth/login
+➡️ Réponse :
+{
+  "accessToken": "...",
+  "user": {
+    "id": "uuid",
+    "role": "VENDOR",
+    "restaurantId": "uuid"
+  }
+}
+________________________________________
+2️⃣ Redirection automatique
+Après login :
+➡️ Redirection directe vers :
+/pos/menu
+Aucune sélection de restaurant.
+________________________________________
+🍽️ Écran principal – Menu / Catégories (HOME)
+Affichage
+•	Catégories (tabs ou horizontal scroll)
+•	Liste des plats
+•	Chaque plat :
+o	Image
+o	Nom
+o	Prix
+o	Bouton ➕ / ➖
+➡️ API :
+GET /vendor/menu
+Réponse :
+{
+  "categories": [
+    {
+      "id": "uuid",
+      "name": "Plats chauds",
+      "items": [
+        { "id": "uuid", "name": "Poulet DG", "price": 3500 }
+      ]
+    }
+  ]
+}
+________________________________________
+🛒 Panier (Cart)
+Fonctionnalités
+•	Ajouter / retirer plats
+•	Modifier quantité
+•	Calcul total en temps réel
+•	Bouton Valider la vente
+➡️ Panier local (state Flutter)
+❌ Pas besoin backend à ce stade
+________________________________________
+💳 Validation de la vente
+Écran : Résumé
+•	Plats + quantités
+•	Total
+•	Moyen de paiement :
+o	Cash
+o	Mobile Money
+o	Carte (optionnel)
+➡️ Bouton CONFIRMER
+________________________________________
+Création de la vente (API)
+POST /vendor/sales
+Payload :
+{
+  "restaurantId": "uuid",
+  "items": [
+    { "menuItemId": "uuid", "quantity": 2 }
+  ],
+  "paymentMethod": "CASH",
+  "total": 7000
+}
+➡️ Réponse :
+{
+  "success": true,
+  "saleId": "uuid",
+  "receiptNumber": "BF-2026-0001"
+}
+________________________________________
+🧾 Confirmation
+•	Vente validée ✅
+•	Panier vidé
+•	(Optionnel) Impression ticket / QR code
+________________________________________
+📊 Historique des ventes (optionnel v1)
+•	Liste des ventes du jour
+•	Total journalier
+➡️ API :
+GET /vendor/sales?date=today
+________________________________________
+🧱 Architecture Flutter (POS)
+Navigation
+Login
+ └── POSMenu
+      ├── Categories
+      ├── Cart (Bottom Sheet)
+      └── Payment
+👉 Pas de navigation complexe
+👉 UX rapide (1 main, peu de clics)
+________________________________________
+🧠 State Management (recommandé)
+Riverpod
+Providers :
+•	authProvider
+•	menuProvider
+•	cartProvider
+•	saleProvider
+________________________________________
+🎨 UX adaptée terrain
+•	Boutons larges
+•	Texte lisible
+•	Peu d’écrans
+•	Fonctionne hors ligne (cache menu)
+________________________________________
+🔐 Sécurité backend
+•	JWT obligatoire
+•	Guard VendorGuard
+•	Toutes les ventes liées au restaurantId du token
+________________________________________
+❌ Ce que le vendeur NE FAIT PAS
+•	Gérer commandes clients
+•	Modifier menu
+•	Voir stats avancées
+•	Gérer restaurant
+________________________________________
+✅ Résumé clair
+✔ App POS vendeur
+✔ Vente directe comptoir
+✔ Menu → Panier → Vente
+✔ Rapide, simple, terrain
+✔ Aligné avec Bantou-Food
+________________________________________
+🔥 Prochaines étapes possibles
+Je peux maintenant te fournir :
+1️⃣ Wireframes POS
+2️⃣ Structure Flutter complète
+3️⃣ API NestJS – module Sales
+4️⃣ Gestion offline + sync
+5️⃣ Impression ticket / QR
+👉 Dis-moi la prochaine étape
+
+ 
+Gestion OFFLINE + SYNC
+Application Vendeur Bantou-Food (Mode POS)
+________________________________________
+🎯 Objectifs
+Le vendeur doit pouvoir :
+✅ Vendre même sans internet
+✅ Ajouter des ventes hors ligne
+✅ Synchroniser automatiquement dès que la connexion revient
+✅ Éviter les doublons
+✅ Garder des montants cohérents
+________________________________________
+🧠 Principe global (simple & robuste)
+👉 Offline-first côté Flutter
+👉 Backend reste la source de vérité
+👉 Chaque vente a un identifiant local unique
+________________________________________
+🏗️ Architecture globale
+Flutter (POS)
+ ├── Local DB (Hive / Isar)
+ ├── Cart + Sales Offline
+ ├── Sync Manager
+ └── Connectivity Listener
+          ↓
+NestJS API
+ ├── SalesModule
+ ├── Idempotency
+ └── Conflict handling
+________________________________________
+📱 Côté Flutter – OFFLINE
+🔐 1. Données disponibles offline
+Stockées localement :
+•	Menu / catégories
+•	Plats
+•	Restaurant info
+•	Ventes non synchronisées
+👉 Outils recommandés :
+•	Hive (simple, rapide)
+•	ou Isar (plus puissant)
+________________________________________
+🧾 2. Modèle OfflineSale
+class OfflineSale {
+  final String localId;        // uuid local
+  final String restaurantId;
+  final List<SaleItem> items;
+  final double total;
+  final String paymentMethod;
+  final DateTime createdAt;
+  bool synced;                 // false au départ
+}
+👉 localId = uuid.v4()
+👉 Jamais modifié
+________________________________________
+🛒 3. Création d’une vente OFFLINE
+Quand le vendeur valide une vente :
+final sale = OfflineSale(
+  localId: uuid.v4(),
+  restaurantId: currentRestaurantId,
+  items: cart.items,
+  total: cart.total,
+  paymentMethod: payment,
+  createdAt: DateTime.now(),
+  synced: false,
+);
+
+// Sauvegarde locale
+await hiveBox.add(sale);
+✅ Vente validée pour le vendeur
+✅ Pas besoin d’internet
+❌ Pas encore envoyée au backend
+________________________________________
+🌐 Détection réseau
+Utiliser :
+connectivity_plus
+Connectivity().onConnectivityChanged.listen((status) {
+  if (status != ConnectivityResult.none) {
+    syncPendingSales();
+  }
+});
+________________________________________
+🔄 Synchronisation automatique (SYNC)
+1️⃣ Identifier les ventes non synchronisées
+final pendingSales =
+  hiveBox.values.where((sale) => !sale.synced);
+________________________________________
+2️⃣ Envoi au backend
+POST /vendor/sales/sync
+Payload :
+{
+  "localId": "uuid",
+  "restaurantId": "uuid",
+  "items": [...],
+  "total": 7000,
+  "paymentMethod": "CASH",
+  "createdAt": "2026-01-14T10:00:00Z"
+}
+________________________________________
+3️⃣ Succès → marquer comme synchronisée
+sale.synced = true;
+await sale.save();
+________________________________________
+🧠 Gestion des erreurs réseau
+Erreur	Action
+Timeout	Réessayer plus tard
+500	Ne PAS marquer synced
+401	Forcer re-login
+App fermée	Sync au prochain lancement
+________________________________________
+🧱 Côté NestJS – SYNC
+🔐 Sécurité
+•	JWT obligatoire
+•	restaurantId vient du token (pas du body)
+•	Le vendeur ne peut créer que pour SON restaurant
+________________________________________
+🧾 Endpoint dédié
+POST /vendor/sales/sync
+________________________________________
+DTO SyncSaleDto
+export class SyncSaleDto {
+  @IsUUID()
+  localId: string;
+
+  @IsArray()
+  items: SaleItemDto[];
+
+  @IsNumber()
+  total: number;
+
+  @IsEnum(PaymentMethod)
+  paymentMethod: PaymentMethod;
+
+  @IsDateString()
+  createdAt: string;
+}
+________________________________________
+🛑 Protection anti-doublon (TRÈS IMPORTANT)
+Dans la table sales :
+@Column({ unique: true })
+local_id: string;
+➡️ Si une vente est envoyée 2 fois :
+•	la 2e est ignorée
+•	la 1re est retournée
+________________________________________
+Service NestJS
+async syncSale(dto: SyncSaleDto, restaurantId: string) {
+  const existing = await this.salesRepo.findOne({
+    where: { local_id: dto.localId },
+  });
+
+  if (existing) {
+    return existing; // idempotent
+  }
+
+  const sale = this.salesRepo.create({
+    local_id: dto.localId,
+    restaurant_id: restaurantId,
+    total: dto.total,
+    payment_method: dto.paymentMethod,
+    created_at: dto.createdAt,
+  });
+
+  return this.salesRepo.save(sale);
+}
+________________________________________
+📊 Synchronisation des menus
+Au lancement de l’app :
+GET /vendor/menu?updatedAfter=timestamp
+👉 Mise à jour uniquement si nécessaire
+👉 Cache local mis à jour
+________________________________________
+🧪 Cas critiques gérés
+Cas	Résultat
+Vente offline	OK
+App fermée	Vente conservée
+Sync partielle	Retry
+Double sync	Ignoré
+Mauvais réseau	Aucun blocage
+Crash app	Données intactes
+________________________________________
+🧠 Bonnes pratiques UX
+•	Badge : ⏳ 3 ventes en attente
+•	Icône cloud barré quand offline
+•	Toast : Ventes synchronisées ✔
+•	Bouton “Forcer sync” (optionnel)
+________________________________________
+✅ Résumé clair
+✔ Offline-first
+✔ Ventes possibles sans internet
+✔ Sync automatique
+✔ Anti-doublon garanti
+✔ Simple à maintenir
+✔ Parfait pour terrain africain
+
+
+📐 Wireframes POS – Vendeur Bantou-Food
+________________________________________
+1️⃣ Écran Login
+Objectif : Connexion rapide du vendeur au restaurant auquel il est affecté.
+Structure :
++-----------------------------+
+|  Logo Bantou-Food           |
+|  Nom du restaurant (option) |
+|                             |
+|  Téléphone / Email          |
+|  [___________]              |
+|                             |
+|  Mot de passe               |
+|  [___________]              |
+|                             |
+|  [Se connecter] (bouton)    |
+|                             |
+|  Mot de passe oublié ?      |
++-----------------------------+
+Interactions :
+•	Saisie téléphone + mot de passe
+•	Appui sur "Se connecter" → Appel API POST /auth/login
+•	En cas d’erreur : message toast
+•	Succès : redirection → POSMenuScreen
+________________________________________
+2️⃣ Écran POS Menu (Home)
+Objectif : Afficher le menu par catégories et permettre l’ajout au panier.
+Structure :
++-----------------------------+
+| Nom du restaurant           |
+| Statut : 🟢 Ouvert           |
++-----------------------------+
+| CATEGORIES (Tabs / Scroll) |
+| [Plats chauds] [Boissons]  |
++-----------------------------+
+| LISTE DES PLATS             |
+| --------------------------- |
+| Image | Nom | Prix | [+]    |
+| Image | Nom | Prix | [+]    |
+| ...                         |
++-----------------------------+
+| Panier flottant (bottom)    |
+|  🛒 3 items  Total: 7500 FC |
++-----------------------------+
+Interactions :
+•	Tab catégorie → filtre plats
+•	Bouton [+] → ajoute plat au panier
+•	Bouton [-] → retire plat
+•	Panier flottant → ouvre CartScreen
+________________________________________
+3️⃣ Écran Panier (Cart)
+Objectif : Voir les plats sélectionnés et valider la vente.
+Structure :
++-----------------------------+
+| Panier                      |
++-----------------------------+
+| Plat 1          x2   2500   |
+| Plat 2          x1   1500   |
+| --------------------------- |
+| Total : 4000 FC              |
++-----------------------------+
+| Moyen de paiement           |
+| (Select) Cash / MobileMoney |
++-----------------------------+
+| [Valider la vente]          |
++-----------------------------+
+Interactions :
+•	Modifier quantité directement dans le panier
+•	Changer le moyen de paiement
+•	Confirmer la vente → API POST /vendor/sales
+________________________________________
+4️⃣ Écran Vente confirmée (Success)
+Objectif : Confirmation de la vente, éventuellement impression ticket.
+Structure :
++-----------------------------+
+| ✅ Vente validée             |
+| Ticket #BF-2026-0001        |
++-----------------------------+
+| Détails de la vente         |
+| Plat 1 x2 2500              |
+| Plat 2 x1 1500              |
+| --------------------------- |
+| Total 4000 FC               |
++-----------------------------+
+| [Nouvelle vente]            |
+| [Imprimer / QR] (option)   |
++-----------------------------+
+Interactions :
+•	Retour automatique → POSMenuScreen pour nouvelle vente
+•	Optionnel : imprimer ticket cuisine / QR code
+________________________________________
+5️⃣ Écran Historique (optionnel v1)
+Objectif : Voir ventes du jour
++-----------------------------+
+| Ventes du jour             |
++-----------------------------+
+| 09:00 – Plat1 x1, 1500 FC  |
+| 10:15 – Plat2 x2, 3000 FC  |
+| ...                         |
++-----------------------------+
+| Total CA : 4500 FC         |
++-----------------------------+
+________________________________________
+🎨 UX Guidelines pour POS
+•	Mobile-first
+•	Boutons larges et visibles
+•	Feedback immédiat (toast / snackbar)
+•	Couleurs : Orange / Marron / Vert
+•	Panier flottant toujours visible
+•	Statut restaurant en haut de l’écran
+•	Navigation minimale (1 main)
+________________________________________
+🖼️ Notes pour Figma / Flutter
+•	Chaque écran = un widget Flutter
+•	POSMenuScreen peut être un Scaffold avec TabBar ou ListView
+•	CartScreen = BottomSheet flottant
+•	Vente confirmée = simple Dialog ou Screen
+•	Images des plats → CachedNetworkImage
+•	Boutons [+/-] → IconButton
+•	Total calculé en riverpod ou bloc state
+
+

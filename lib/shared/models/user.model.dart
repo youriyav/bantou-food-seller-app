@@ -1,19 +1,20 @@
 class UserModel {
-  final String id;
-  final String email;
-  final String lastName;
-  final String firstName;
-  final String role;
-  final bool isAdmin;
-  final String accessToken;
-  final String refreshToken;  UserModel({
-    required this.id,
-    required this.email,
-    required this.firstName,
-    required this.lastName,
-    required this.refreshToken,
-    required this.isAdmin,
-    required this.accessToken,
+  final String? id;
+  final String? email;
+  final String? lastName;
+  final String? firstName;
+  final String? role;
+  final bool? isAdmin;
+  final String? accessToken;
+  final String? refreshToken;
+  UserModel({
+    this.id,
+    this.email,
+    this.firstName,
+    this.lastName,
+    this.refreshToken,
+    this.isAdmin,
+    this.accessToken,
     this.role=''
   });
 

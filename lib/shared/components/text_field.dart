@@ -6,10 +6,12 @@ class CustomTextField extends StatelessWidget {
      required  this.controller,
      this.isPassword=false,
      this.isEnable=true,
+     this.suffixIcon,
    });
   String placeholder;
   bool isPassword;
   bool isEnable;
+   final Widget? suffixIcon;
   TextEditingController controller;
   @override
   Widget build(BuildContext context) {
@@ -18,7 +20,10 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       obscureText: this.isPassword,
       decoration: InputDecoration(
-        border: const OutlineInputBorder(),
+        suffixIcon: suffixIcon,
+        border:  OutlineInputBorder(
+          borderRadius: BorderRadius.circular(15),
+        ),
         hintText: placeholder,
       ),
     );

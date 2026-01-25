@@ -1,6 +1,7 @@
 import 'package:innov/features/dashboard/view/dashboard_view.dart';
 import 'package:innov/features/detail-projet/view/project_detail_page.dart';
 import 'package:innov/features/login/view/login.dart';
+import 'package:innov/features/pos/view/pos_menu_view.dart';
 import 'package:innov/features/projet/view/projet_view.dart';
 import 'package:innov/features/splash_screen.dart'; // 1. Import SplashScreen
 import 'package:flutter/material.dart';
@@ -27,7 +28,7 @@ final GoRouter router = GoRouter(
     GoRoute(
       path: '/dashboard',
       builder: (BuildContext context, GoRouterState state) {
-        return const DashboardView();
+        return const PosMainView(); //DashboardView();
       },
     ),
     // 5. The Projects route is also a sibling
